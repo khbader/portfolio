@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Khalil Bader — IT Systems Engineering, IT Operations and ISO Auditing professional with 20+ years of experience.">
+  <meta name="theme-color" content="#101d35">
+  <title>Khalil Bader | IT Systems & ISO Audit Professional</title>
+  <style>
+    :root {
+      --navy: #101d35;
+      --navy-2: #172947;
+      --blue: #3b82f6;
+      --blue-light: #eaf2ff;
+      --ink: #1c2940;
+      --muted: #64748b;
+      --line: #e5eaf1;
+      --surface: #ffffff;
+      --bg: #f5f7fb;
+      --shadow: 0 18px 45px rgba(16, 29, 53, .09);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(16, 29, 53, .96); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: #fff; font-weight: 800; letter-spacing: .02em; font-size: 1.05rem; }
+    .brand span { color: #76a9ff; }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: #d9e4f5; font-size: .92rem; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { padding: 10px 16px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; }
+    .menu-toggle { display: none; background: none; border: 0; color: white; font-size: 1.6rem; cursor: pointer; }
+    .hero {
+      color: white; overflow: hidden; position: relative;
+      background: radial-gradient(circle at 85% 20%, rgba(59,130,246,.28), transparent 28%),
+                  linear-gradient(125deg, var(--navy), #1a3155 72%, #203e69);
+      padding: 92px 0 88px;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%; right: -130px; bottom: -250px; box-shadow: 0 0 0 45px rgba(255,255,255,.025), 0 0 0 90px rgba(255,255,255,.02);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .eyebrow { color: #9fc3ff; text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
+    h1 { margin: 15px 0 12px; font-size: clamp(2.5rem, 6vw, 4.7rem); line-height: 1.08; letter-spacing: -.045em; }
+    .hero-subtitle { margin: 0; color: #d7e5fb; font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 690px; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .stat { min-width: 145px; padding: 13px 17px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); border-radius: 14px; }
+    .stat strong { display: block; font-size: 1.45rem; line-height: 1.25; }
+    .stat span { color: #c3d5ef; font-size: .8rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 999px; font-weight: 750; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: #fff; color: var(--navy); }
+    .button-outline { border: 1px solid rgba(255,255,255,.35); color: #fff; }
+    main { padding: 58px 0 76px; }
+    section { margin-bottom: 26px; }
+    .section-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4vw, 40px); box-shadow: var(--shadow); }
+    .section-heading { margin: 0 0 8px; color: var(--navy); font-size: clamp(1.55rem, 3vw, 2rem); letter-spacing: -.025em; }
+    .section-intro { margin: 0 0 26px; color: var(--muted); max-width: 760px; }
+    .about-grid { display: grid; grid-template-columns: 1.4fr .9fr; gap: 34px; align-items: start; }
+    .about-copy p { margin-top: 0; color: #475569; }
+    .highlight-box { background: #f3f7ff; border: 1px solid #dce9ff; border-radius: 16px; padding: 22px; }
+    .highlight-box h3 { margin: 0 0 12px; color: var(--navy); font-size: 1rem; }
+    .highlight-box ul { margin: 0; padding-left: 19px; color: #52627a; }
+    .highlight-box li + li { margin-top: 7px; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .pill { padding: 8px 12px; border-radius: 999px; background: var(--blue-light); color: #24549c; font-size: .86rem; font-weight: 650; }
+    .experience-list { display: grid; gap: 0; }
+    .job { position: relative; padding: 0 0 28px 27px; border-left: 2px solid #dce7f7; }
+    .job:last-child { padding-bottom: 0; border-left-color: transparent; }
+    .job::before { content: ""; position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 5px #eaf2ff; }
+    .job-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+    .job h3 { margin: 0; color: var(--navy); font-size: 1.08rem; }
+    .company { color: #3f5f89; font-weight: 650; margin-top: 2px; }
+    .job-date { white-space: nowrap; color: var(--muted); font-size: .85rem; padding-top: 3px; }
+    .job-meta { color: var(--muted); font-size: .88rem; margin: 5px 0 11px; }
+    .job ul { margin: 0; padding-left: 19px; color: #536176; }
+    .job li + li { margin-top: 5px; }
+    .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .mini-card { border: 1px solid var(--line); border-radius: 16px; padding: 21px; background: #fff; }
+    .mini-card h3 { margin: 0 0 5px; color: var(--navy); font-size: 1.02rem; }
+    .mini-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .cert { border: 1px solid var(--line); border-radius: 14px; padding: 15px; background: #fbfcff; font-weight: 700; color: #344761; }
+    .contact-panel { background: linear-gradient(120deg, #142746, #234574); color: white; border-radius: var(--radius); padding: clamp(26px, 4vw, 42px); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .contact-panel h2 { margin: 0 0 7px; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .contact-panel p { margin: 0; color: #d2def0; }
+    .contact-panel .button { flex-shrink: 0; }
+    footer { padding: 25px 0 35px; color: #8290a4; text-align: center; font-size: .85rem; }
+    @media (max-width: 760px) {
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px 22px; background: var(--navy); flex-direction: column; align-items: stretch; gap: 14px; }
+      .nav-links.open { display: flex; }
+      .nav-cta { text-align: center; }
+      .hero { padding: 68px 0 64px; }
+      .about-grid, .two-column { grid-template-columns: 1fr; }
+      .job-top { display: block; }
+      .job-date { display: block; }
+      .cert-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .cert-grid { grid-template-columns: 1fr; }
+      .stat { flex: 1 1 125px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home">KHALIL <span>BADER</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#expertise" onclick="closeMenu()">Expertise</a>
+        <a href="#experience" onclick="closeMenu()">Experience</a>
+        <a href="#education" onclick="closeMenu()">Education</a>
+        <a href="#contact" class="nav-cta" onclick="closeMenu()">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">IT Systems Engineering · IT Operations · ISO Auditing</div>
+        <h1>Khalil Bader</h1>
+        <p class="hero-subtitle">IT professional with 20+ years of experience in infrastructure, systems engineering, operations, business continuity and information security.</p>
+        <div class="hero-stats">
+          <div class="stat"><strong>20+</strong><span>Years in IT</span></div>
+          <div class="stat"><strong>15+</strong><span>Years in Systems Engineering</span></div>
+          <div class="stat"><strong>3</strong><span>ISO audit standards</span></div>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#experience">Explore Experience</a>
+          <a class="button button-outline" href="https://www.linkedin.com/in/khalil-bader-47540b56/" target="_blank" rel="noopener noreferrer">View LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="about" class="section-card">
+      <div class="about-grid">
+        <div class="about-copy">
+          <h2 class="section-heading">About Me</h2>
+          <p>I am an IT professional with more than 20 years of experience, including over 15 years as an IT Systems Engineer. My background spans enterprise infrastructure, virtualization, cloud and collaboration platforms, database technologies, backup and recovery, disaster recovery, business continuity and IT operations.</p>
+          <p>I have successfully led infrastructure modernization initiatives, including converting physical servers to virtual environments and deploying Dell EMC storage and backup solutions. I bring a practical, engineering-based approach to troubleshooting, risk reduction, security compliance and continuous improvement.</p>
+          <p>My experience also includes conducting audits against ISO/IEC 27001:2022, ISO 9001:2015 and ISO 45001:2018. I value clear communication, strong documentation and collaboration across technical and business teams.</p>
+        </div>
+        <aside class="highlight-box">
+          <h3>Professional strengths</h3>
+          <ul>
+            <li>Infrastructure design and modernization</li>
+            <li>Business continuity and disaster recovery</li>
+            <li>Security-focused operations and access management</li>
+            <li>Advanced troubleshooting and root-cause analysis</li>
+            <li>Database skills and reporting</li>
+            <li>Communication and technical documentation</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="expertise" class="section-card">
+      <h2 class="section-heading">Technical Expertise</h2>
+      <p class="section-intro">A broad technology background across infrastructure, cloud services, enterprise platforms and operational resilience.</p>
+      <div class="pill-list">
+        <span class="pill">VMware & Virtualization</span>
+        <span class="pill">Microsoft 365 / Office 365</span>
+        <span class="pill">SharePoint Online</span>
+        <span class="pill">Microsoft Azure</span>
+        <span class="pill">Windows Server</span>
+        <span class="pill">RDBMS & Databases</span>
+        <span class="pill">Backup & Restore</span>
+        <span class="pill">Disaster Recovery</span>
+        <span class="pill">Business Continuity</span>
+        <span class="pill">Monitoring Tools</span>
+        <span class="pill">DNS</span>
+        <span class="pill">Automation</span>
+        <span class="pill">Exchange Online</span>
+        <span class="pill">IT Security & Access Management</span>
+        <span class="pill">IT Operations</span>
+        <span class="pill">ISO Auditing</span>
+      </div>
+    </section>
+
+    <section id="experience" class="section-card">
+      <h2 class="section-heading">Professional Experience</h2>
+      <p class="section-intro">Experience across ISO auditing, IT operations, systems analysis and enterprise systems engineering.</p>
+      <div class="experience-list">
+        <article class="job">
+          <div class="job-top">
+            <div>
+              <h3>ISO Auditor</h3>
+              <div class="company">Accurate Global Canada Inc. · Self-employed</div>
+            </div>
+            <div class="job-date">Apr 2025 – Present</div>
+          </div>
+          <div class="job-meta">Mississauga, Ontario, Canada · Hybrid</div>
+          <ul>
+            <li>Conducting audits against ISO/IEC 27001:2022, ISO 9001:2015 and ISO 45001:2018.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <div>
+              <h3>Information Technology Operations Analyst</h3>
+              <div class="company">First Option Construction · Contract, Full-time</div>
+            </div>
+            <div class="job-date">Mar 2024 – Present</div>
+          </div>
+          <div class="job-meta">Greater Toronto Area, Canada</div>
+          <ul>
+            <li>Identified infrastructure, security and IT-process weaknesses, with a focus on security and backup/recovery.</li>
+            <li>Recommended improvements and developed prioritized action lists.</li>
+            <li>Provided Microsoft 365 administration and support, including Exchange and SharePoint Online.</li>
+            <li>Provided Windows Server administration and end-user desktop support.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <div>
+              <h3>Information Technology System Analyst</h3>
+              <div class="company">ORION – Ontario’s Research and Education Network</div>
+            </div>
+            <div class="job-date">Jun 2021 – Nov 2023</div>
+          </div>
+          <div class="job-meta">Toronto, Ontario, Canada · Permanent, Full-time</div>
+          <p style="margin:0;color:#536176;">Systems analysis and IT support, with experience in virtualization and Microsoft 365 administration.</p>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <div>
+              <h3>IT System Operations Engineer</h3>
+              <div class="company">Aptum · Permanent, Full-time</div>
+            </div>
+            <div class="job-date">Jan 2005 – May 2021</div>
+          </div>
+          <ul>
+            <li>Supported and operated enterprise IT systems and infrastructure over more than 16 years.</li>
+            <li>Contributed to physical-to-virtual server migrations and infrastructure modernization, including Dell EMC SAN and backup solution deployment.</li>
+            <li>Planned and implemented business continuity and disaster recovery plans.</li>
+            <li>Worked across teams to troubleshoot complex technical issues and maintain secure, reliable services.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="certifications" class="section-card">
+      <h2 class="section-heading">Certifications</h2>
+      <p class="section-intro">Professional certifications and credentials listed in my profile.</p>
+      <div class="cert-grid">
+        <div class="cert">PMP</div>
+        <div class="cert">CompTIA Project+</div>
+        <div class="cert">CompTIA Security+</div>
+        <div class="cert">VMware VCP</div>
+        <div class="cert">Dell EMC</div>
+        <div class="cert">ITIL v3 Foundation</div>
+      </div>
+    </section>
+
+    <section id="education" class="section-card">
+      <h2 class="section-heading">Education</h2>
+      <div class="two-column">
+        <article class="mini-card">
+          <h3>Bachelor of Science – Electrical and Electronics Engineering</h3>
+          <p>University of Jordan</p>
+        </article>
+        <article class="mini-card">
+          <h3>Certificate – CyberSecurity</h3>
+          <p>Cyber Nations · Aug 2024 – Dec 2024</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-panel">
+      <div>
+        <h2>Let’s connect</h2>
+        <p>For professional enquiries and networking, connect with me on LinkedIn.</p>
+      </div>
+      <a class="button button-primary" href="https://www.linkedin.com/in/khalil-bader-47540b56/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Khalil Bader · Professional Portfolio</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('navLinks');
+      const button = document.querySelector('.menu-toggle');
+      const isOpen = menu.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
+    }
+    function closeMenu() {
+      const menu = document.getElementById('navLinks');
+      const button = document.querySelector('.menu-toggle');
+      menu.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
